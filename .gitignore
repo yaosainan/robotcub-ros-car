@@ -1,0 +1,67 @@
+# ===== ROS / catkin 编译产物 =====
+build/
+devel/
+install/
+logs/
+*.bag
+
+# ===== CMake 中间产物 =====
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile.cmake
+
+# ===== C/C++ 编译产物 =====
+*.o
+*.so
+*.a
+*.out
+*.exe
+
+# ===== 神经网络模型与权重(体积大,建议另行分发) =====
+*.pt
+*.pth
+*.onnx
+*.engine
+*.wts
+*.weights
+*.trt
+# 但保留 OpenCV Haar cascade 等小型 XML 分类器
+!**/face.xml
+!**/haar*.xml
+
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+
+# ===== IDE / 编辑器 =====
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ===== 嵌套 git 仓库(避免误把第三方包当 submodule)=====
+**/.git/
+
+# ===== 日志、缓存与临时文件 =====
+*.log
+*.tmp
+tmp/
+*.rar
+*.zip
+*.tar.gz
+
+# ===== 数据集与录制(单独管理)=====
+data/raw/
+data/datasets/
+*.mp4
+*.avi

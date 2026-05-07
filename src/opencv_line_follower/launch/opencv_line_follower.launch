@@ -1,0 +1,24 @@
+<launch>
+  <!-- 开启RGB摄像头节点  在usb_cam功能包下找到usb_cam-test.launch文件并运行-->
+  <include file="$(find usb_cam)/launch/usb_cam-test.launch" />
+  <include file="$(find back_usb_cam)/launch/usb_cam_test.launch" />
+
+  <!-- 开启雷达节点  在rplidar_ros功能包下找到rplidar.launch文件并运行-->
+  <include file="$(find ls01b_v2)/launch/ls01b_v2.launch" />
+
+  <!-- 开启雷达数据处理节点  在simple_follower功能包下找到laserTracker.launch文件并运行发布object_tracker/current_position话题-->
+  <include file="$(find simple_follower)/launch/nodes/laserTracker.launch" />
+
+  <!-- 开启巡线节点  在opencv_line_follower功能包下找到OpenCV_ROS_LineFollow.py文件并运行，通过该文件创建的节点命名为OpenCVLineFollow-->
+  <node name='OpenCVLineFollow' pkg="opencv_line_follower" type="OpenCV_ROS_LineFollow.py" output="screen"/>
+
+  <!-- 开启AI节点  在yolov5功能包下找到detect.py文件并运行，通过该文件创建的节点命名为Yolov5publisher-->
+  <node name='Yolov5publisher' pkg="yolov5" type="detect.py"/>
+
+
+  <!-- 开启机器人底层相关节点  在turn_on_wheeltec_robot功能包下找到turn_on_wheeltec_robot.launch文件并运行-->
+  <node name='base_controller' pkg="base_controller" type="base_controller"/>
+  
+  <!--<include file="$(find turn_on_wheeltec_robot)/launch/turn_on_wheeltec_robot.launch"/>-->
+  
+</launch>
